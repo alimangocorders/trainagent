@@ -1,0 +1,144 @@
+
+
+:root {
+
+  --color-primary:        #0581CF;
+  --color-primary-hover:  #0469ac;
+  --color-primary-light:  #e8f4fd;
+  --color-success:        #0B8A5A;
+  --color-success-light:  #ecfdf5;
+  --color-danger:         #8a1c2d;
+  --color-danger-light:   #fdecec;
+  --color-warning:        #d48806;
+  --color-warning-light:  #fff8e1;
+
+  /* ---- Light Theme Backgrounds (Default) ---- */
+  --bg-page:              #F8F9FA;
+  --bg-card:              #FFFFFF;
+  --bg-card-header:       #F1F5F9;
+  --bg-nav:               #FFFFFF;
+  --bg-muted:             #F4F5F7;
+  --bg-overlay:           rgba(0, 0, 0, 0.4);
+
+
+  /* ---- Light Theme Text ---- */
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --text-inverse:         #FFFFFF;
+  --text-link:            var(--new-color-primary);
+
+  /* ---- Light Theme Borders ---- */
+  --border-color:         #E0E0E0;
+
+
+
+  /* ---- Shared Constants (Borders, Typography, etc.) ---- */
+  --border-radius-sm:     6px;
+  --border-radius-md:     10px;
+  --border-radius-lg:     12px;
+  --border-radius-xl:     16px;
+
+  --shadow-sm:            0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md:            0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg:            0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --font-family:          'Inter', system-ui, -apple-system, sans-serif;
+
+  --transition-base:      0.25s ease;
+  
+  /* Z-Index & Spacing remain unchanged from your original list */
+  --spacing-md:           16px;
+  --z-navbar:             1000;
+
+
+  /* ---- Typography ---- */
+  --font-family:          'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-xs:         11px;
+  --font-size-sm:         13px;
+  --new-font-size-base:       14px;
+  --font-size-md:         16px;
+  --font-size-lg:         18px;
+  --font-size-xl:         20px;
+  --font-size-2xl:        24px;
+  --font-size-3xl:        32px;
+  --heading-lg:           36px;
+
+  /* ---- Transitions ---- */
+  --transition-fast:      0.15s ease;
+  --transition-base:      0.25s ease;
+  --transition-slow:      0.35s ease;
+
+  /* ---- Z-Index ---- */
+  --z-navbar:             1000;
+  --z-dropdown:           1100;
+  --z-floating:           999;
+  --z-ai-panel:           1600;
+  --z-modal:              2000;
+  --z-toast:              2500;
+
+  /* ----------------- new variables -------------------------*/
+
+  --new-color-primary:        #4A90D9;
+  --new-color-success:        #2ECC71;
+  --primary-gradient:     linear-gradient(90deg, #4A90D9, #2ECC71);
+  --card-bg:              #ffffff;
+  --bg-primary:           #FFFFFF;
+  --bg-secondary:         #F1F5F9;
+
+
+  --new-text-primary:         #0F172A; 
+  --new-text-secondary:       #475569;
+  --new-text-muted:           #64748B;
+
+  --border-primary:       #E2E8F0;
+  --border-secondary:     #CBD5E1;
+
+  --glass-bg:           rgba(255, 255, 255, 0.7); /* Slightly more opaque for readability */
+  --glass-border:       rgba(0, 0, 0, 0.1);       /* Darker border for contrast */
+  --glass-blur:         10px;
+
+
+  --new-font-size-base:   14px;
+  --heading-lg:           36px;
+
+
+  --new-color-primary-light:  #cafde3;
+
+}
+
+/* These ONLY apply when the .dark class is added */
+html.dark {
+
+    /* Backgrounds */
+  --bg-page:              #0A0A0A;
+  --bg-primary:           #0A0A0A;
+  --bg-secondary:         #111111;
+  --bg-card:              #1A1A1A;
+  --bg-card-header:       #242424;
+  --bg-nav:               #000000;
+  --bg-muted:             #1E1E1E;
+  --bg-overlay:           rgba(0, 0, 0, 0.8);
+  --new-color-primary-light:  #0a2116;
+  --card-bg:  #171717;
+
+  /* Text */
+  --new-text-primary:         #F1F5F9;
+  --new-text-secondary:       #94A3B8;
+  --new-text-muted:           #64748B;
+  --text-inverse:         #000000;
+
+  /* Borders */
+  --border-primary:       #343434;
+  --border-secondary:     #3F3E3E;
+  --border-color:         #2D2D2D;
+  
+  /* Shadow override for Dark Mode (softer shadows) */
+  --shadow-md:            0 4px 12px rgba(0, 0, 0, 0.5);
+
+  /* ---- Glassmorphism: Dark Theme ---- */
+  --glass-bg:           #0D0D0E; /* Your original dark values */
+  --glass-border:       rgba(255, 255, 255, 0.1);
+  --glass-blur:         10px;
+
+}
