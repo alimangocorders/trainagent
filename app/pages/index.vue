@@ -1,7 +1,7 @@
 <template>
   <main>
     <HomeHero />
-    <HomeStateTraining />
+    <HomeFeatures />
     <HomeBenefits />
     <HomeResourcesSection />
     <HomeTestimonialSection />

@@ -1,30 +1,24 @@
 <template>
-
   <NuxtLink 
     :to="`${course.link}`" 
-    class="state-card p-4 h-100 position-relative d-flex flex-column text-decoration-none"
+    class="state-card p-4 h-100 position-relative d-flex flex-column justify-content-end text-decoration-none"
+    :style="{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.85)), url(${course.bgImage})` }"
     :aria-label="`View ${course.name} real estate courses`"
   >
-    <div class="d-flex justify-content-between align-items-start mb-4">
+    <div class="card-content-bottom">
+      <h3 class="text-start card-heading fw-bold mb-2">{{ course.name }}</h3>
+      <p class="text-start mb-4 card-desc">{{ course.description }}</p>
 
-      <div class="state-badge d-flex align-items-center justify-content-center fw-bold">
-        {{ course.code }}
-      </div>
-      <i class="bi bi-chevron-right small-text" aria-hidden="true"></i>
-    </div>
-
-    <h3 class="text-start card-heading fw-bold mb-3 h5">{{ course.name }}</h3>
-    <p class="text-start small mb-4 card-desc">{{ course.description }}</p>
-
-    <div class="border-top border-secondary-custom pt-3 mt-auto">
-      <div class="row align-items-center">
-        <div class="col-6">
-          <div class="text-start text-primary-custom fw-bold fs-5">{{ course.hours }} hrs</div>
-          <div class="text-start small-text">Required</div>
-        </div>
-        <div class="col-6 text-end">
-          <div class="text-success-custom fw-bold fs-5">{{ course.salary }}</div>
-          <div class="small-text">Avg Salary</div>
+      <div class="card-footer-metrics pt-3">
+        <div class="row g-0">
+          <div class="col-6 text-start">
+            <div class="text-hours fw-bold fs-5 mb-1">{{ course.hours }} hrs</div>
+            <div class="label-text">Required</div>
+          </div>
+          <div class="col-6 text-start">
+            <div class="text-salary fw-bold fs-5 mb-1">{{ course.salary }}</div>
+            <div class="label-text">Avg Salary</div>
+          </div>
         </div>
       </div>
     </div>
@@ -42,60 +36,64 @@ defineProps({
 
 <style scoped>
 .state-card {
-  background: var(--card-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   border: 1px solid var(--border-primary);
   border-radius: var(--border-radius-xl);
-  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
-              background-color 0.3s ease, 
-              border-color 0.3s ease;
+  transition: transform var(--transition-base), border-color var(--transition-fast);
+  /* Generous minimum height to create that empty top space look */
+  min-height: 300px; 
   will-change: transform;
 }
 
 .state-card:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: var(--new-color-primary);
+  border-color: var(--border-secondary);
   transform: translateY(-5px);
 }
 
-.state-badge {
-  width: 48px;
-  height: 48px;
-  background: var(--primary-gradient);
-  border-radius: var(--border-radius-md);
-  color: white;
-  font-size: 1.1rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+.card-content-bottom {
+  width: 100%;
+}
+
+.card-heading {
+  color: #ffffff !important;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
 }
 
 .card-desc {
-  color: var(--new-text-secondary);
-  line-height: 1.6;
-  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.5;
+  font-size: var(--new-font-size-base);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.card-heading{
-  color: var(--new-text-primary);
+/* Divider line properties precisely matched to image style */
+.card-footer-metrics {
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
 }
 
-.border-secondary-custom {
-  border-color: var(--border-primary) !important;
+/* Exact text colors sampled from your specific image */
+.text-hours { 
+  color: #3b82f6 !important; 
+  line-height: 1.2;
 }
 
-.text-primary-custom { color: var(--new-color-primary); }
-.text-success-custom { color: var(--new-color-primary); }
-
-.smallest-text {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  font-weight: 600;
+.text-salary { 
+  color: #10b981 !important; 
+  line-height: 1.2;
 }
 
-/* Ensure the whole card is clickable but accessible */
+.label-text {
+  font-size: var(--font-size-sm);
+  color: #94a3b8; 
+  font-weight: 500;
+}
+
 .state-card:focus-visible {
   outline: 2px solid var(--new-color-primary);
   outline-offset: 4px;

@@ -1,6 +1,5 @@
 <template>
-  <section id="hero" class="hero-section d-flex align-items-center">
-    <!-- Video Background -->
+  <section id="hero" class="hero-section d-flex align-items-center justify-content-center">
     <video 
       autoplay 
       muted 
@@ -9,55 +8,30 @@
       class="hero-video"
     >
       <source src="/images/hero-bg.mp4" type="video/mp4" />
-      <!-- Fallback for browsers that don't support video -->
       Your browser does not support the video tag.
     </video>
 
-    <!-- Overlay to ensure text readability -->
     <div class="hero-overlay"></div>
     
     <div class="container position-relative z-content">
       <div class="row">
-        <div class="col-lg-7">
-          <!-- Badge -->
-          <!-- <div class="badge-custom mb-4">
-            <i class="bi bi-stars me-2"></i>
-            State-Approved Online Courses
-          </div> -->
+        <div class="col-12  col-xxl-10 mx-auto text-center">
 
-          <TopBadge text="State-Approved Online Courses" icon="bi-stars" />
-
-
-          <!-- Heading -->
-          <h1 class="display-3 fw-bold mb-3">
-            Online <span class="text-gradient">Real Estate</span> <br />
-            License Courses
-          </h1>
-
-          <!-- Subtext -->
-          <p class="lead mb-5 text-secondary-custom">
-            Get your real estate license with state-approved online courses. Join over 
-            <span class="fw-semibold">100,000 students</span> who launched their careers with Train Agents.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="d-flex flex-wrap gap-3 mb-5">
-            <button class="primary-btns btn btn-gradient px-4 py-2 rounded-pill fw-bold">
-              Start Your Journey <i class="bi bi-arrow-right ms-2"></i>
-            </button>
-            <button class="primary-btns call-btn btn  rounded-pill">
-              <i class="bi bi-telephone me-2"></i> Call 866-946-7246
-            </button>
+          <div class="d-flex justify-content-center mb-3 mb-md-4">
+            <TopBadge text="State-Approved Online Courses" icon="bi-stars" />
           </div>
 
-          <!-- Stats Grid -->
-          <div class="row g-3">
-            <div v-for="stat in Stats" :key="stat.label" class="col-6 col-md-3">
-              <div class="stat-card p-3 text-center rounded-3">
-                <h3 class="fw-bold mb-1 text-gradient">{{ stat.value }}</h3>
-                <p class="small  mb-0">{{ stat.label }}</p>
-              </div>
-            </div>
+          <h1 class="hero-title fw-bold mb-3">
+            Online <span class="text-gradient">Real Estate</span> License <br class="d-none d-md-block" /> Courses
+          </h1>
+
+          <p class="hero-subtitle text-secondary-custom mx-auto mb-4 mb-md-5">
+            Get your real estate license with state-approved online courses. Join over 
+            <span class="fw-semibold text-white-contrast">100,000 students</span> who launched their careers with Train Agents.
+          </p>
+          
+          <div class="training-grid-wrapper">
+            <HomeStateTraining />
           </div>
 
         </div>
@@ -70,17 +44,18 @@
 import TopBadge from '~/components/ui/TopBadge.vue';
 import { websiteData } from '~/data/states';
 const { Stats } = websiteData;
-
-
 </script>
 
 <style scoped>
 .hero-section {
-  min-height: 85vh;
+  /* Fluid scaling minimum height for cleaner viewport fitting across devices */
+  min-height: 90vh;
   position: relative;
   overflow: hidden; 
   background-color: var(--bg-primary) !important;
-  padding: var(--spacing-xl) 0;
+  padding: clamp(40px, 6vw, 90px) 0;
+  display: flex;
+  align-items: center;
 }
 
 .hero-video {
@@ -102,7 +77,9 @@ const { Stats } = websiteData;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--bg-primary) 40%, rgba(0, 0, 0, 0.5) 100%);
+  /* Blends linear & radial values cleanly into dark mode canvas spaces */
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 30%, var(--bg-primary) 95%),
+              linear-gradient(90deg, var(--bg-primary) 40%, rgba(0, 0, 0, 0.5) 100%);
   z-index: 1;
 }
 
@@ -110,45 +87,63 @@ const { Stats } = websiteData;
   z-index: 2; 
 }
 
+/* Fluid responsive type constraints prevent header text blowout on small devices */
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  line-height: 1.15;
+  color: var(--new-text-primary);
+  letter-spacing: -0.02em;
+}
+
 .text-gradient {
   background: var(--primary-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
 .text-secondary-custom {
-  color: var(--new-text-primary);
-  max-width: 500px;
+  color: var(--new-text-secondary);
+  max-width: 620px;
+  width: 100%;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.6;
 }
 
+html.dark .text-white-contrast {
+  color: #ffffff !important;
+}
+
+.training-grid-wrapper {
+  width: 100%;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Fallback preservation of remaining styles requested by implementation */
 .btn-gradient {
   background: var(--primary-gradient);
   border: none;
   color: white;
   transition: transform var(--transition-fast);
 }
-
 .btn-gradient:hover {
   transform: translateY(-2px);
   color: white;
 }
-
 .stat-card {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(var(--glass-blur));
 }
-
-.primary-btns{
+.primary-btns {
   padding: 12px 32px !important;
 }
-.call-btn{
+.call-btn {
   color: var(--new-text-primary);
   border: 1px solid var(--border-primary);
   background: transparent;
 }
-
-.call-btn:hover{
+.call-btn:hover {
   color: var(--text-inverse);
   border: 1px solid var(--border-primary);
   background-color: var(--new-text-primary) !important;

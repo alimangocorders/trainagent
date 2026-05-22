@@ -9,38 +9,36 @@ export const websiteData = {
     { value: "10+", label: "Years Experience" },
   ],
 
-  // State-Approved Training Cards
+
+
   stateCourses: [
     {
       id: 1,
-      code: "OR",
-      name: "Oregon",
-      description:
-        "Our specialized training program in Oregon is designed to help you master local regulations and fast-track your license.",
-      hours: "150",
-      salary: "$78,000",
-      link: "/states/oregon",
+      name: 'Oregon',
+      description: 'Our specialized training program in Oregon is designed to help you...',
+      hours: '150',
+      salary: '$78,000',
+      bgImage: '/images/oregon-1.jpg', // Replace with your image paths
+      link: 'states/oregon'
     },
     {
       id: 2,
-      code: "TX",
-      name: "Texas",
-      description:
-        "Embark on a rewarding career in real estate by choosing Train Agents for your Texas TREC-approved education.",
-      hours: "180",
-      salary: "$95,000",
-      link: "/states/texas",
+      name: 'Texas',
+      description: 'Embark on a rewarding career in real estate by choosing Train Agents...',
+      hours: '180',
+      salary: '$95,000',
+      bgImage: '/images/texas-9.jpg',
+      link: 'states/texas'
     },
     {
       id: 3,
-      code: "WA",
-      name: "Washington",
-      description:
-        "Start your new career in Washington with Train Agents, the top-rated provider for Clock Hour requirements.",
-      hours: "90",
-      salary: "$87,000",
-      link: "/states/washington",
-    },
+      name: 'Washington',
+      description: 'Start your new career in Washington with Train Agents, the top-rated...',
+      hours: '90',
+      salary: '$87,000',
+      bgImage: '/images/washington-4.jpg',
+      link: 'states/washington'
+    }
   ],
 
   benefits: [
