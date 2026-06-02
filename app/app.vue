@@ -20,7 +20,7 @@ onBeforeMount(() => {
 </script>
 
 <template>
-  <NuxtLayout>
+  <NuxtLayout :name="$route.meta.layout || 'default'">
     <NuxtPage />
   </NuxtLayout>
 </template>
