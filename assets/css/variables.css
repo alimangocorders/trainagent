@@ -105,6 +105,10 @@
 
   --new-color-primary-light:  #cafde3;
 
+
+  --status-text-1: #007F00;
+  --status-text-2: #4078E5;
+  --status-text-3: #475569;
 }
 
 
@@ -142,4 +146,8 @@ html.dark,
   --glass-border:       rgba(255, 255, 255, 0.1);
   --glass-blur:         10px;
 
+
+  --status-text-1: #ffffff;
+  --status-text-2: #ffffff;
+  --status-text-3: #ffffff;
 }

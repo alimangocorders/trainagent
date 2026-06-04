@@ -1,0 +1,324 @@
+<template>
+  <nav id="navbar" class="navbar navbar-expand-lg py-3 sticky-top" aria-label="Main navigation">
+    <div class="container position-relative">
+      <NuxtLink class="navbar-brand" to="/" aria-label="Train Agents Home">
+        <img src="/logo.png" alt="Train Agents Logo" width="160" height="40" fetchpriority="high"
+          class="d-inline-block align-top" />
+      </NuxtLink>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item dropdown">
+            <button class="nav-link dropdown-toggle btn btn-link border-0 shadow-none" id="licensedDropdown"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Get Licensed
+            </button>
+            <ul class="dropdown-menu border-0 shadow-lg" aria-labelledby="licensedDropdown">
+              <li>
+                <NuxtLink class="dropdown-item" to="/states/texas">Texas</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink class="dropdown-item" to="/states/washington">Washington</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink class="dropdown-item" to="/states/oregon">Oregon</NuxtLink>
+              </li>
+            </ul>
+          </li>
+
+          <li v-for="link in navigationLinks" :key="link.path" class="nav-item">
+            <a :href="link.path" class="nav-link">
+              {{ link.name }}
+            </a>
+          </li>
+
+          <!-- Dynamic Auth Area -->
+          <!-- 1. NOT LOGGED IN -->
+          <li v-if="!isLoggedIn" class="nav-item me-lg-3">
+            <a class="nav-link d-flex align-items-center" href="https://portal.trainagents.com" target="_blank"
+              rel="noopener">
+              Login <i class="bi bi-box-arrow-up-right ms-1 small"></i>
+            </a>
+          </li>
+
+          <!-- 2. LOGGED IN -->
+          <li v-else class="nav-item me-lg-3 profile-trigger-anchor position-relative">
+            <button class="profile-pill-trigger d-flex align-items-center border-0 bg-transparent p-0" 
+              @click.stop="toggleProfileDropdown"
+              aria-label="Toggle Profile Options">
+              <div class="avatar-ring d-flex align-items-center justify-content-center" :class="{ 'is-active': isProfileOpen }">
+                <i class="bi bi-person"></i>
+              </div>
+              <i class="bi bi-chevron-down dropdown-caret-icon ms-2" :class="{ 'rotate-caret': isProfileOpen }"></i>
+            </button>
+
+            <transition name="dropdown-fade">
+              <div v-if="isProfileOpen" class="profile-custom-dropdown-menu position-absolute overflow-hidden">
+                <ul class="dropdown-links-list list-unstyled m-0">
+                  <li>
+                    <NuxtLink to="/dashboard/profile" class="d-flex align-items-center text-decoration-none" @click="isProfileOpen = false">
+                      <i class="bi bi-person link-icon"></i>
+                      <span>My Profile</span>
+                    </NuxtLink>
+                  </li>
+                  <li class="divider-line"></li>
+                  <li>
+                    <button class="logout-link d-flex align-items-center border-0 bg-transparent w-100 text-start text-decoration-none" @click="handleLogoutAction">
+                      <i class="bi bi-power link-icon"></i>
+                      <span>Logout</span>
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </transition>
+          </li>
+
+          <li class="nav-item mt-3 mt-lg-0">
+            <a class="nav-link fw-bold p-0 text-primary-custom d-flex align-items-center" href="tel:8669467246">
+              <i class="bi bi-telephone me-2"></i>
+              <span>866-946-7246</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
+
+const navigationLinks = [
+  { name: 'Resources', path: '/#resources' },
+  { name: 'About',     path: '/#about' },
+  { name: 'FAQ',       path: '/#faq' },
+  { name: 'Contact',   path: '/#contact' }
+]
+
+const isLoggedIn = ref(true)
+const isProfileOpen = ref(false)
+
+const toggleProfileDropdown = () => {
+  isProfileOpen.value = !isProfileOpen.value
+}
+
+const handleLogoutAction = () => {
+  isProfileOpen.value = false
+  isLoggedIn.value = false
+  console.log('Session destroyed. Logged out safely.')
+}
+
+const closeDropdownOutside = (event) => {
+  if (isProfileOpen.value && !event.target.closest('.profile-trigger-anchor')) {
+    isProfileOpen.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('click', closeDropdownOutside)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('click', closeDropdownOutside)
+})
+</script>
+
+<style scoped>
+.navbar {
+  border-bottom: 1px solid var(--border-primary);
+  background-color: var(--bg-primary) !important;
+  z-index: var(--z-navbar, 1000);
+}
+
+.navbar-toggler {
+  border: 1px solid var(--border-primary) !important;
+  padding: 0.25rem 0.5rem;
+  background-color: transparent;
+}
+
+.navbar-toggler-icon {
+  /* Using dynamic text token properties instead of a hardcoded hex color fill injection */
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%234A90D9' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.nav-link {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  padding: 0.5rem 1rem !important;
+  color: var(--new-text-primary);
+  transition: color var(--transition-fast, 0.15s ease);
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.dropdown-toggle:show {
+  color: var(--new-color-primary) !important;
+  background-color: transparent;
+}
+
+.dropdown-menu {
+  background-color: var(--card-bg, #171717);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-sm, 6px);
+  padding: 4px 0;
+}
+
+.dropdown-item {
+  color: var(--new-text-secondary, #94A3B8);
+  font-size: var(--font-size-sm, 13px);
+  padding: 8px 16px;
+  transition: all var(--transition-fast, 0.15s ease);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--bg-secondary, #111111);
+  color: var(--new-text-primary, #F1F5F9);
+}
+
+.router-link-active {
+  color: var(--new-color-primary) !important;
+}
+
+.text-primary-custom {
+  color: var(--new-color-primary) !important;
+}
+
+/* ==========================================================================
+   PROFILE CUSTOM TRIGGER MODULE STYLING
+   ========================================================================== */
+.profile-pill-trigger {
+  padding: 0 12px !important;
+  cursor: pointer;
+}
+
+.avatar-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-primary);
+  color: var(--new-text-primary);
+  font-size: var(--font-size-md, 16px);
+  background-color: var(--card-bg, #171717);
+  transition: all var(--transition-fast, 0.15s ease);
+}
+
+.avatar-ring:hover, 
+.avatar-ring.is-active {
+  border-color: var(--new-color-primary, #4A90D9);
+  color: var(--new-color-primary, #4A90D9);
+}
+
+.dropdown-caret-icon {
+  color: var(--new-text-secondary, #94A3B8);
+  font-size: var(--font-size-xs, 11px);
+  transition: transform var(--transition-fast, 0.15s ease);
+}
+
+.dropdown-caret-icon.rotate-caret {
+  transform: rotate(180deg);
+  color: var(--new-color-primary, #4A90D9);
+}
+
+.profile-custom-dropdown-menu {
+  top: calc(100% + 12px);
+  right: 0;
+  width: 200px;
+  background-color: var(--card-bg, #171717);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-sm, 8px);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-dropdown, 1100);
+}
+
+.dropdown-links-list li a,
+.dropdown-links-list li .logout-link {
+  gap: 12px;
+  padding: 10px 16px;
+  color: var(--new-text-secondary, #94A3B8);
+  font-size: var(--font-size-sm, 14px);
+  transition: all var(--transition-fast, 0.15s ease);
+}
+
+.dropdown-links-list li a:hover {
+  background-color: var(--bg-secondary, #111111);
+  color: var(--new-text-primary, #ffffff);
+}
+
+.dropdown-links-list li .link-icon {
+  font-size: var(--font-size-md, 16px);
+  color: var(--new-text-muted, #64748B);
+  transition: color var(--transition-fast, 0.15s ease);
+}
+
+.dropdown-links-list li a:hover .link-icon {
+  color: var(--new-color-primary, #4A90D9);
+}
+
+.dropdown-links-list .divider-line {
+  height: 1px;
+  background-color: var(--border-primary);
+  margin: 4px 0;
+}
+
+/* System Action Logout Logic Variable Override Maps */
+.dropdown-links-list li .logout-link:hover {
+  background-color: rgba(138, 28, 45, 0.1); /* Based on --color-danger token */
+  color: #EF4444;
+}
+
+.dropdown-links-list li .logout-link:hover .link-icon {
+  color: #EF4444;
+}
+
+/* Transitions Engines */
+.dropdown-fade-enter-active,
+.dropdown-fade-leave-active {
+  transition: opacity var(--transition-fast, 0.15s ease), transform var(--transition-fast, 0.15s ease);
+}
+.dropdown-fade-enter-from,
+.dropdown-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   MOBILE EXPANSION ELEMENT CONTAINER OVERRIDES
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    z-index: var(--z-navbar, 1050);
+    background-color: var(--bg-secondary, #111111);
+    padding: 1.5rem;
+    border-radius: 0 0 var(--border-radius-md, 1rem) var(--border-radius-md, 1rem);
+    border: 1px solid var(--border-primary);
+    border-top: none;
+  }
+
+  .nav-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.05));
+  }
+
+  .nav-item:last-child {
+    border-bottom: none;
+  }
+
+  .profile-custom-dropdown-menu {
+    position: relative !important;
+    top: 8px !important;
+    width: 100%;
+    box-shadow: none;
+    border-color: var(--border-color);
+  }
+}
+</style>
