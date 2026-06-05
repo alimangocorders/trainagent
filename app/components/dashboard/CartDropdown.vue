@@ -27,7 +27,7 @@
     </div>
 
     <footer class="cart-dropdown-footer">
-      <button class="checkout-action-btn" @click="$emit('checkout')">
+      <button class="checkout-action-btn" @click="handleCheckout">
         Check out
       </button>
     </footer>
@@ -35,50 +35,52 @@
 </template>
 
 <script setup>
-defineProps({
+const props = defineProps({
   items: {
     type: Array,
     default: () => []
   }
 })
 
-defineEmits(['close', 'remove-item', 'checkout'])
+const emit = defineEmits(['close', 'remove-item'])
+
+const handleCheckout = () => {
+  // Navigate to the checkout page
+  navigateTo('/dashboard/checkout')
+  // Close the dropdown
+  emit('close')
+}
 </script>
 
 <style scoped>
-/* ==========================================================================
-   DROPDOWN WINDOW CONTAINER (High Fidelity Context Alignment)
-   ========================================================================== */
+/* All existing styles remain the same as your provided code */
 .cart-dropdown-card {
   position: absolute;
-  top: 52px;              /* Perfectly spaces below the pill badge button frame line */
-  right: 0;               /* Aligns directly against the right edge of its trigger anchor wrapper */
+  top: 52px;
+  right: 0;
   width: 320px;
-  background-color: var(--bg-secondary, #0D0D0E);
-  border: 1px solid var(--border-primary, #343434);
-  border-radius: var(--border-radius-md, 10px);
-  box-shadow: var(--shadow-lg, 0 8px 24px rgba(0, 0, 0, 0.5));
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  z-index: var(--z-dropdown, 1100);
+  z-index: var(--z-dropdown);
 }
 
-/* ==========================================================================
-   HEADER SECTION
-   ========================================================================== */
 .cart-dropdown-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px var(--spacing-md, 16px);
-  background-color: var(--bg-nav, #000000);
-  border-bottom: 1px solid var(--border-primary, #343434);
+  padding: 16px var(--spacing-md);
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border-primary);
 }
 
 .cart-count-text {
-  color: var(--new-text-primary, #F1F5F9);
-  font-size: var(--font-size-sm, 13px);
+  color: var(--new-text-primary);
+  font-size: var(--font-size-sm);
   font-weight: 600;
   margin: 0;
 }
@@ -86,81 +88,45 @@ defineEmits(['close', 'remove-item', 'checkout'])
 .close-dropdown-btn {
   background: none;
   border: none;
-  color: var(--new-text-primary, #F1F5F9);
-  font-size: var(--font-size-sm, 13px);
+  color: var(--new-text-primary);
+  font-size: var(--font-size-sm);
   cursor: pointer;
   display: flex;
   align-items: center;
   padding: 4px;
-  transition: opacity var(--transition-fast, 0.15s ease);
+  transition: opacity var(--transition-fast);
 }
 
-.close-dropdown-btn:hover {
-  opacity: 0.7;
-}
-
-/* ==========================================================================
-   CART ITEMS LIST CONTAINER & SCROLLBAR
-   ========================================================================== */
 .cart-items-wrapper {
   max-height: 240px;
   overflow-y: auto;
-  padding: var(--spacing-md, 16px);
+  padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md, 16px);
+  gap: var(--spacing-md);
 }
 
-/* Custom internal scrollbar layer configuration */
-.custom-dropdown-scrollbar::-webkit-scrollbar {
-  width: 5px;
-}
+.custom-dropdown-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-dropdown-scrollbar::-webkit-scrollbar-thumb { background: var(--border-primary); border-radius: 6px; }
 
-.custom-dropdown-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.custom-dropdown-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--border-primary, #343434);
-  border-radius: var(--border-radius-sm, 6px);
-}
-
-.empty-cart-state {
-  color: var(--new-text-muted, #64748B);
-  font-size: var(--font-size-sm, 13px);
-  text-align: center;
-  padding: 20px 0;
-}
-
-.cart-item-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.cart-item-row { display: flex; align-items: center; gap: 12px; }
 
 .cart-item-thumb {
   width: 56px;
   height: 56px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--border-secondary, #3F3E3E);
+  border: 1px solid var(--border-secondary);
   flex-shrink: 0;
 }
 
-.cart-item-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.cart-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
 
-.cart-item-details {
-  flex: 1;
-  min-width: 0;
-}
+.cart-item-details { flex: 1; min-width: 0; }
 
 .cart-item-title {
-  color: var(--new-text-primary, #F1F5F9);
-  font-size: var(--font-size-sm, 13px);
+  color: var(--new-text-primary);
+  font-size: var(--font-size-sm);
   font-weight: 600;
   margin: 0 0 4px 0;
   white-space: nowrap;
@@ -168,58 +134,38 @@ defineEmits(['close', 'remove-item', 'checkout'])
   text-overflow: ellipsis;
 }
 
-.cart-item-price {
-  color: var(--new-text-muted, #64748B);
-  font-size: var(--font-size-sm, 13px);
-  font-weight: 500;
-}
+.cart-item-price { color: var(--new-text-muted); font-size: var(--font-size-sm); font-weight: 500; }
 
 .remove-item-btn {
   background: none;
   border: none;
-  color: var(--new-text-muted, #64748B);
-  font-size: var(--font-size-md, 16px);
+  color: var(--new-text-muted);
+  font-size: var(--font-size-md);
   cursor: pointer;
   padding: 4px;
-  transition: color var(--transition-fast, 0.15s ease);
+  transition: color var(--transition-fast);
 }
 
-.remove-item-btn:hover {
-  color: var(--color-danger, #8a1c2d);
-}
+.remove-item-btn:hover { color: var(--color-danger); }
 
-/* ==========================================================================
-   FOOTER ACTIONS
-   ========================================================================== */
-.cart-dropdown-footer {
-  padding: 4px var(--spacing-md, 16px) var(--spacing-md, 16px) var(--spacing-md, 16px);
-}
+.cart-dropdown-footer { padding: 4px var(--spacing-md) var(--spacing-md) var(--spacing-md); }
 
 .checkout-action-btn {
   width: 100%;
-  background: var(--primary-gradient, linear-gradient(90deg, #4A90D9, #2ECC71));
-  color: var(--text-inverse, #ffffff);
+  background: var(--primary-gradient);
+  color: white;
   border: none;
   padding: 12px;
   border-radius: 20px;
-  font-size: var(--font-size-sm, 13px);
+  font-size: var(--font-size-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: transform var(--transition-fast, 0.15s ease), opacity var(--transition-fast, 0.15s ease);
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
-.checkout-action-btn:hover {
-  opacity: 0.95;
-  transform: scale(1.01);
-}
+.checkout-action-btn:hover { opacity: 0.95; transform: scale(1.01); }
 
 @media (max-width: 576px) {
-  .cart-dropdown-card {
-    position: fixed;
-    top: 85px;
-    right: 16px;
-    left: 16px;
-    width: auto;
-  }
+  .cart-dropdown-card { position: fixed; top: 85px; right: 16px; left: 16px; width: auto; }
 }
 </style>

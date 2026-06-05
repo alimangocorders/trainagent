@@ -267,7 +267,7 @@ defineEmits(["close-sidebar"]);
   overflow: hidden;
 }
 .documents-header {
-  background-color: #4a7cf5;
+  background-color: var(--color-primary);
   padding: 12px;
   display: flex;
   align-items: center;

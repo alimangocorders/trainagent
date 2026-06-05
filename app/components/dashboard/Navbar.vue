@@ -54,22 +54,10 @@
                 </NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/dashboard/profile#edit-profile" class="d-flex align-items-center text-decoration-none">
-                  <i class="bi bi-gear link-icon"></i>
-                  <span>Edit profile</span>
-                </NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="/dashboard/profile#transactions" class="d-flex align-items-center text-decoration-none">
+                <NuxtLink to="/dashboard/transactions" class="d-flex align-items-center text-decoration-none">
                   <i class="bi bi-credit-card link-icon"></i>
                   <span>View all transactions</span>
                 </NuxtLink>
-              </li>
-              <li>
-                <a href="#" class="d-flex align-items-center text-decoration-none" @click.prevent="handleProfileNavigation('/dashboard/profile#change-password')">
-                  <i class="bi bi-shield-lock link-icon"></i>
-                  <span>Change password</span>
-                </a>
               </li>
               <li class="divider-line"></li>
               <li>

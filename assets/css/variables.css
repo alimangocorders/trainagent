@@ -109,6 +109,9 @@
   --status-text-1: #007F00;
   --status-text-2: #4078E5;
   --status-text-3: #475569;
+    --status-pill: #ECFDF5;
+  --status-text: #007F00;
+
 }
 
 
@@ -150,4 +153,6 @@ html.dark,
   --status-text-1: #ffffff;
   --status-text-2: #ffffff;
   --status-text-3: #ffffff;
+  --status-pill: #0F2C1E;
+
 }
